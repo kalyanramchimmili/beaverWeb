@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from beaver.response import Response, JSONResponse, HTMLResponse
+from beaver.response import Response, JSONResponse, HTMLResponse, Redirect, PermanentRedirect
 
 
 class TestResponse(unittest.TestCase):
@@ -54,6 +54,28 @@ class TestHTMLResponse(unittest.TestCase):
         out = HTMLResponse("<h1>Hi</h1>").to_bytes()
         self.assertIn(b"Content-Type: text/html; charset=utf-8\r\n", out)
         self.assertTrue(out.endswith(b"\r\n\r\n<h1>Hi</h1>"))
+
+
+class TestRedirect(unittest.TestCase):
+    def test_temporary_redirect_default(self):
+        out = Redirect("/new").to_bytes()
+        self.assertTrue(out.startswith(b"HTTP/1.1 302 Found\r\n"))
+        self.assertIn(b"Location: /new\r\n", out)
+
+    def test_permanent_redirect_via_status(self):
+        out = Redirect("/new", status=301).to_bytes()
+        self.assertTrue(out.startswith(b"HTTP/1.1 301 Moved Permanently\r\n"))
+        self.assertIn(b"Location: /new\r\n", out)
+
+    def test_permanent_redirect_class(self):
+        out = PermanentRedirect("/new").to_bytes()
+        self.assertTrue(out.startswith(b"HTTP/1.1 301 Moved Permanently\r\n"))
+        self.assertIn(b"Location: /new\r\n", out)
+
+    def test_redirect_has_empty_body(self):
+        out = Redirect("/new").to_bytes()
+        self.assertTrue(out.endswith(b"\r\n\r\n"))
+        self.assertIn(b"Content-Length: 0\r\n", out)
 
 
 if __name__ == "__main__":

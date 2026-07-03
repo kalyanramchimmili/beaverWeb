@@ -1,7 +1,20 @@
+from urllib.parse import urlsplit, parse_qs
+import json
+
+class MultiDict(dict):
+    def get(self, key, default=None):
+        vals = dict.get(self, key)
+        return vals[0] if vals else default
+
+    def getlist(self, key):
+        return list(dict.get(self, key) or [])
+
+
 class Request:
-    def __init__(self, method, path, headers, body):
+    def __init__(self, method, path, query_params, headers, body):
         self.method = method
         self.path = path
+        self.query_params = query_params
         self.headers = headers
         self.body = body
 
@@ -14,7 +27,10 @@ class Request:
             head = head_bytes.decode('latin-1')
 
         lines = head.split("\r\n")
-        method, path, _ = lines[0].split(" ", 2)
+        method, target, _ = lines[0].split(" ", 2)
+        parsed = urlsplit(target)
+        path = parsed.path
+        query_params = MultiDict(parse_qs(parsed.query))
 
         headers = {}
         for line in lines[1:]:
@@ -23,7 +39,12 @@ class Request:
                 continue
             headers[name.strip().lower()] = value.strip()
 
-        return cls(method, path, headers, body)
+        return cls(method, path, query_params, headers, body)
+
+    def json(self):
+        if not self.headers.get("content-type", "").startswith("application/json"):
+            return None
+        return json.loads(self.body)
 
 
 if __name__ == "__main__":

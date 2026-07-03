@@ -25,6 +25,16 @@ class Response:
         return http_head + encoded_response
 
 
+class Redirect(Response):
+    def __init__(self, location, status=302):
+        super().__init__(body="", status=status, headers={"Location": location})
+
+
+class PermanentRedirect(Redirect):
+    def __init__(self, location):
+        super().__init__(location, status=301)
+
+
 class JSONResponse(Response):
     content_type = "application/json"
 

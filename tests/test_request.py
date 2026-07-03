@@ -38,6 +38,65 @@ class TestRequest(unittest.TestCase):
         req = Request.from_bytes(raw)
         self.assertEqual(req.headers["host"], "localhost:5000")
 
+    def test_query_string_parsed(self):
+        raw = b"GET /users?id=5&role=admin HTTP/1.1\r\n\r\n"
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.path, "/users")  # no ?id=... anymore
+        self.assertEqual(req.query_params, {'id': ['5'], 'role': ['admin']})
+
+    def test_no_query_string(self):
+        raw = b"GET /users HTTP/1.1\r\n\r\n"
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.path, "/users")
+        self.assertEqual(req.query_params, {})
+
+    def test_url_encoded_query(self):
+        raw = b"GET /search?q=hello%20world HTTP/1.1\r\n\r\n"
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.query_params, {'q': ['hello world']})  # decoded
+
+    def test_multi_value_query_key(self):
+        raw = b"GET /posts?tag=python&tag=web&tag=async HTTP/1.1\r\n\r\n"
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.query_params, {'tag': ['python', 'web', 'async']})
+
+    def test_query_get_returns_single_value(self):
+        raw = b"GET /users?id=5 HTTP/1.1\r\n\r\n"
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.query_params.get("id"), "5")
+        self.assertEqual(req.query_params.get("missing", "x"), "x")
+
+    def test_query_getlist_returns_all_values(self):
+        raw = b"GET /posts?tag=a&tag=b HTTP/1.1\r\n\r\n"
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.query_params.getlist("tag"), ["a", "b"])
+        self.assertEqual(req.query_params.getlist("missing"), [])
+
+    def test_json_body_parsed(self):
+        raw = (
+            b"POST /users HTTP/1.1\r\n"
+            b"Content-Type: application/json\r\n"
+            b"Content-Length: 24\r\n"
+            b"\r\n"
+            b'{"name":"kalyan","n":5}'
+        )
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.json(), {"name": "kalyan", "n": 5})
+
+    def test_json_returns_none_when_content_type_missing(self):
+        raw = b"POST /users HTTP/1.1\r\n\r\n{}"
+        req = Request.from_bytes(raw)
+        self.assertIsNone(req.json())
+
+    def test_json_handles_charset(self):
+        raw = (
+            b"POST /users HTTP/1.1\r\n"
+            b"Content-Type: application/json; charset=utf-8\r\n\r\n"
+            b'{"ok":true}'
+        )
+        req = Request.from_bytes(raw)
+        self.assertEqual(req.json(), {"ok": True})
+
 
 if __name__ == "__main__":
     unittest.main()
