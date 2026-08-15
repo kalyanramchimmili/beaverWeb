@@ -4,7 +4,7 @@ A lightweight Python micro web framework built for simplicity.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)  ![License](https://img.shields.io/badge/license-MIT-yellow)
 
-📖 **Docs:** https://kalyanramchimmili.github.io/documentation/beaverWeb
+📖 **Docs:** https://kalyanramchimmili.github.io/documentation/beaverWeb/introduction
 
 ## Install
 

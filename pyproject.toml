@@ -23,8 +23,8 @@ classifiers = [
 dependencies = ["jinja2>=3.0,<4.0"]
 
 [project.urls]
-Homepage = "https://kalyanramchimmili.github.io/documentation/beaverWeb"
-Documentation = "https://kalyanramchimmili.github.io/documentation/beaverWeb"
+Homepage = "https://kalyanramchimmili.github.io/documentation/beaverWeb/introduction"
+Documentation = "https://kalyanramchimmili.github.io/documentation/beaverWeb/introduction"
 Repository = "https://github.com/kalyanramchimmili/beaverWeb"
 
 [tool.setuptools.packages.find]
