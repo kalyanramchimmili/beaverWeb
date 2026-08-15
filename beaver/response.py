@@ -11,7 +11,7 @@ class Response:
         self.headers = dict(headers) if headers else {}
 
     def to_bytes(self) -> bytes:
-        encoded_response = self.body.encode("utf-8")
+        encoded_response = self.body if isinstance(self.body, bytes) else self.body.encode("utf-8")
 
         phrase = HTTPStatus(self.status).phrase
         status_line = f"HTTP/1.1 {self.status} {phrase}"

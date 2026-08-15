@@ -7,3 +7,9 @@ __pycache__/
 *.pyo
 *.egg-info/
 .pytest_cache/
+
+# packaging artifacts
+dist/
+build/
+*.egg
+.DS_Store

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>404 — Not Found</title>
+    <style>
+        :root {
+            --paper:    #F5EEDF;
+            --paper-2:  #EDE4D0;
+            --ink:      #2B2620;
+            --ink-soft: #7A6E5D;
+            --status:   #B04A2E;
+            --rule:     #D9CDB2;
+        }
+        * { box-sizing: border-box; }
+        html { font-size: 14.5px; }
+        html, body { background: var(--paper); }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            max-width: 640px;
+            margin: 6rem auto;
+            padding: 0 1.5rem;
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .logo {
+            width: 450px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 1.75rem;
+            border-radius: 20px;
+            opacity: 0.9;
+            mix-blend-mode: multiply;
+        }
+        h1 {
+            font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+            font-weight: 600;
+            font-size: 2rem;
+            letter-spacing: -0.01em;
+            margin: 0 0 0.35rem;
+            text-align: center;
+        }
+        .status { color: var(--status); font-weight: 700; }
+        p { margin: 0.5rem 0 0; color: var(--ink-soft); text-align: center; }
+        code {
+            background: var(--paper-2);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+            color: var(--ink);
+        }
+    </style>
+</head>
+<body>
+    <img src="/static/beaverWeb.png" alt="BeaverWeb" class="logo">
+    <h1><span class="status">404</span> — Not found</h1>
+    <p>Nothing is registered at <code>{{ path }}</code>.</p>
+</body>
+</html>

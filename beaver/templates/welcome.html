@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Welcome to BeaverWeb</title>
+    <style>
+        :root {
+            --paper:    #F5EEDF;
+            --paper-2:  #EDE4D0;
+            --ink:      #2B2620;
+            --ink-soft: #7A6E5D;
+            --accent:   #A0522D;
+            --rule:     #D9CDB2;
+        }
+        * { box-sizing: border-box; }
+        html { font-size: 14.5px; }
+        html, body { background: var(--paper); }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            max-width: 640px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .logo {
+            width: 450px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 2rem;
+            border-radius: 20px;
+            mix-blend-mode: multiply;
+        }
+        h1 {
+            font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+            font-weight: 600;
+            font-size: 2.25rem;
+            letter-spacing: -0.01em;
+            margin: 0 0 0.35rem;
+        }
+        .tag {
+            color: var(--ink-soft);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        p { margin: 0 0 1.25rem; }
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+        a:hover { text-decoration-thickness: 2px; }
+        code {
+            background: var(--paper-2);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+            color: var(--ink);
+        }
+        .code-block {
+            margin: 1.25rem 0 1.5rem;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--paper-2);
+        }
+        .code-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.1rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-soft);
+            background: rgba(80, 55, 20, 0.05);
+            border-bottom: 1px solid var(--rule);
+        }
+        .code-tab::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--accent);
+            opacity: 0.7;
+        }
+        .code-block pre {
+            margin: 0;
+            padding: 1.1rem 1.25rem;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--ink);
+        }
+        .meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0 0 1.75rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .meta .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6B8E4E;
+            box-shadow: 0 0 0 3px rgba(107, 142, 78, 0.18);
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(107, 142, 78, 0.18); }
+            50%      { box-shadow: 0 0 0 6px rgba(107, 142, 78, 0.04); }
+        }
+    </style>
+</head>
+<body>
+    <div class="meta">
+        <span class="dot"></span>
+        <span>beaver {{ beaver_version }} · <span id="host">running</span></span>
+    </div>
+    <img src="/static/beaverWeb.png" alt="BeaverWeb" class="logo">
+    <h1>Setup successful!</h1>
+    <div class="tag">Thanks for choosing BeaverWeb {{ beaver_version }}</div>
+
+    <p>Your app is running. View <a href="https://kalyanramchimmili.github.io/documentation/beaverWeb">documentation</a> for more details.</p>
+
+    <div class="code-block">
+        <div class="code-tab">example.py</div>
+        <pre>@app.get("/hello")
+def hello(req):
+    return Response("hi")</pre>
+    </div>
+
+    <script>
+        document.getElementById("host").textContent = location.host;
+    </script>
+</body>
+</html>
