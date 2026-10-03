@@ -2,7 +2,9 @@
 
 A lightweight Python micro web framework built for simplicity.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)  ![License](https://img.shields.io/badge/license-MIT-yellow)
+[![PyPI](https://img.shields.io/pypi/v/beaverweb.svg)](https://pypi.org/project/beavercore/)
+[![Python](https://img.shields.io/pypi/pyversions/beaverweb.svg)](https://pypi.org/project/beavercore/)
+[![License](https://img.shields.io/pypi/l/beaverweb.svg)](LICENSE)
 
 📖 **Docs:** https://kalyanramchimmili.github.io/documentation/beaverWeb/introduction
 
